@@ -14,7 +14,7 @@ class ExpressionParser
 {
     public function parse($expression)
     {
-        $tokens = explode(' ', $expression);
+        $tokens = preg_split('/\s+/', $expression);
         $tokens = array_map('trim', $tokens);
         $tokens = array_values(array_filter($tokens));
 

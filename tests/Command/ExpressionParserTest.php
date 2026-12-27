@@ -123,6 +123,21 @@ class ExpressionParserTest extends TestCase
     /**
      * @test
      */
+    public function it_parses_multiline_command_expressions()
+    {
+        $this->assertParsesTo("evaluations:run\n[--id=]\r\n\t[--event=]", [
+            'name' => 'evaluations:run',
+            'arguments' => [],
+            'options' => [
+                new InputOption('id', null, InputOption::VALUE_REQUIRED),
+                new InputOption('event', null, InputOption::VALUE_REQUIRED),
+            ],
+        ]);
+    }
+
+    /**
+     * @test
+     */
     public function it_parses_options_with_multiple_values()
     {
         $this->assertParsesTo('greet [--name=]*', [
