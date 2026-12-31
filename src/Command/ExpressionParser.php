@@ -53,6 +53,13 @@ class ExpressionParser
 
     private function parseArgument($token)
     {
+        if (!preg_match('/^(\[[^\[\]*]+\]\*?|[^\[\]*]+\*?)$/', $token)) {
+            throw new InvalidCommandExpression(
+                "Invalid argument expression: {$token}. " .
+                'Use name, name*, [name] or [name]*'
+            );
+        }
+
         if ($this->endsWith($token, ']*')) {
             $mode = InputArgument::IS_ARRAY;
             $name = trim($token, '[]*');
@@ -80,6 +87,13 @@ class ExpressionParser
             $shortcut = ltrim($shortcut, '-');
         } else {
             $shortcut = null;
+        }
+
+        if ($shortcut === '') {
+            throw new InvalidCommandExpression(
+                "Invalid option expression: [{$token}]. " .
+                'A shortcut must not be empty: [-y|--yell]'
+            );
         }
 
         $name = ltrim($token, '-');
