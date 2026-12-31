@@ -176,6 +176,29 @@ class ExpressionParserTest extends TestCase
         $parser->parse('greet --yell');
     }
 
+    /**
+     * @test
+     * @dataProvider invalidArgumentExpressions
+     */
+    public function it_rejects_malformed_argument_expressions($expression)
+    {
+        $this->expectException(InvalidCommandExpression::class);
+        $parser = new ExpressionParser();
+        $parser->parse($expression);
+    }
+
+    public static function invalidArgumentExpressions()
+    {
+        return [
+            ['greet []'],
+            ['greet *'],
+            ['greet [name'],
+            ['greet name]'],
+            ['greet [[name]]'],
+            ['greet [-|--yell]'],
+        ];
+    }
+
     public function assertParsesTo($expression, $expected)
     {
         $parser = new ExpressionParser();
